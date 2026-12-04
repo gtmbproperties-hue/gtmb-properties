@@ -3,7 +3,10 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#101010"><title>GTMB PROPERTIES | Your Dream, Our Responsibility</title>
+<link rel="manifest" href="./manifest.json">
+<meta name="mobile-web-app-capable" content="yes">
 <style>
+
 :root{--bg:#0d0e10;--panel:#17191d;--panel2:#202329;--gold:#d8b45f;--gold2:#f1d58d;--muted:#a7a8ad;--line:#34363b;--white:#f7f5ef;--green:#80c69a;--red:#e18b83}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--white);font:15px/1.5 Inter,system-ui,sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer}.wrap{max-width:1120px;margin:auto;padding:0 20px}
 header{position:sticky;top:0;z-index:10;background:#0d0e10ed;backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
@@ -73,4 +76,15 @@ db.auth.getSession().then(({data})=>{currentUser=data.session?.user||null;update
 db.auth.onAuthStateChange((_event,session)=>{currentUser=session?.user||null;updateAuthButton()});
 loadProperties();
 </script>
+
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./service-worker.js")
+      .then(() => console.log("GTMB App Ready"))
+      .catch(error => console.error("Service Worker Error:", error));
+  });
+}
+</script>
+
 </body></html>
