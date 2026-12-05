@@ -8,308 +8,98 @@
 <link rel="manifest" href="./manifest.json">
 <title>GTMB PROPERTIES | Find Your Place</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-
 <style>
-:root{--navy:#123B66;--blue:#2476B9;--sky:#EAF4FC;--pale:#F5F9FD;--ink:#182536;--muted:#667789;--line:#E1E9F0;--green:#16845B;--white:#fff;--shadow:0 8px 28px rgba(20,54,84,.09)}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#F6F8FB;color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Arial,sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer}.wrap{width:min(1120px,calc(100% - 32px));margin:auto}
-header{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20}.topbar{height:72px;display:flex;align-items:center;justify-content:space-between;gap:16px}.brand{display:flex;align-items:center;gap:11px;text-decoration:none;color:var(--navy)}.brandmark{width:42px;height:42px;border-radius:12px;background:var(--navy);color:#fff;display:grid;place-items:center;font-weight:850;font-size:19px;letter-spacing:-1px}.brandname{font-weight:850;font-size:17px;letter-spacing:.2px}.brandtag{font-size:10px;color:var(--muted);margin-top:2px}.navlinks{display:flex;align-items:center;gap:22px}.navlinks a{color:#43566A;text-decoration:none;font-size:13px;font-weight:650}.navlinks a:hover{color:var(--blue)}.btn{border:0;border-radius:10px;padding:12px 17px;font-weight:750;transition:.2s}.btn-primary{background:var(--navy);color:#fff}.btn-primary:hover{background:#0B2D50}.btn-outline{background:#fff;color:var(--navy);border:1px solid #C8D8E7}.btn-light{background:#EAF4FC;color:var(--navy)}.btn:disabled{opacity:.55;cursor:not-allowed}
-.hero{padding:46px 0 34px;background:linear-gradient(115deg,#EAF4FC 0%,#F8FBFE 58%,#DDECF8 100%)}.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;align-items:center;gap:34px}.eyebrow{display:inline-flex;align-items:center;gap:7px;color:var(--blue);background:#fff;border:1px solid #D6E7F5;padding:7px 11px;border-radius:30px;font-size:11px;font-weight:800;letter-spacing:.5px;text-transform:uppercase}.hero h1{font-size:clamp(32px,5vw,51px);line-height:1.08;letter-spacing:-1.5px;color:var(--navy);margin:17px 0 13px}.hero p{color:#53677A;line-height:1.7;max-width:520px;margin:0 0 23px}.hero-actions{display:flex;gap:10px;flex-wrap:wrap}.hero-art{min-height:245px;border-radius:22px;background:linear-gradient(145deg,#174D7E,#2D80BC);padding:24px;position:relative;overflow:hidden;box-shadow:var(--shadow);display:flex;align-items:end}.hero-art:before,.hero-art:after{content:"";position:absolute;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);border-radius:18px;transform:rotate(-8deg)}.hero-art:before{width:190px;height:230px;right:38px;top:20px}.hero-art:after{width:130px;height:170px;right:165px;top:68px}.art-copy{position:relative;z-index:2;color:#fff}.art-copy strong{font-size:24px;display:block}.art-copy span{font-size:12px;color:#D8EAF8}
-.search-wrap{margin-top:-1px;position:relative;z-index:3}.searchbox{background:#fff;border:1px solid var(--line);box-shadow:var(--shadow);border-radius:15px;padding:16px;display:grid;grid-template-columns:1fr 1.4fr auto;gap:12px}.fieldlabel{font-size:11px;font-weight:800;color:#5B6E80;display:block;margin:0 0 6px}.control{width:100%;border:1px solid #D8E2EB;border-radius:9px;padding:12px;background:#fff;color:var(--ink);outline:none}.control:focus{border-color:var(--blue);box-shadow:0 0 0 3px #2476B91A}.searchbox .btn{align-self:end;min-height:44px}
-section{padding:38px 0}.section-head{display:flex;align-items:end;justify-content:space-between;gap:14px;margin-bottom:18px}.section-head h2{font-size:24px;color:var(--navy);margin:0 0 5px}.section-head p{margin:0;color:var(--muted);font-size:13px}.categories{display:grid;grid-template-columns:repeat(4,1fr);gap:13px}.category{border:1px solid var(--line);background:#fff;border-radius:14px;padding:19px 15px;text-align:left;box-shadow:0 3px 14px rgba(20,54,84,.035);color:var(--ink)}.category:hover,.category.active{border-color:#8ABBE0;background:#F3F9FE}.cat-icon{width:42px;height:42px;border-radius:12px;background:var(--sky);display:grid;place-items:center;font-size:21px;margin-bottom:12px}.category strong{display:block;color:var(--navy);font-size:14px}.category small{color:var(--muted);font-size:11px;display:block;margin-top:4px}
-.listing-section{background:#fff}.listing-tools{display:flex;gap:8px;align-items:center}.listing-tools select{width:auto;min-width:130px}.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.empty{grid-column:1/-1;padding:28px;text-align:center;background:var(--pale);border:1px dashed #C8D8E7;border-radius:14px;color:var(--muted);font-size:13px}.property{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:0 4px 18px rgba(20,54,84,.05)}.propvisual{height:165px;background:linear-gradient(135deg,#DCEBF7,#B9D4E9);display:grid;place-items:center;color:#47789F;font-size:42px}.propbody{padding:15px}.pill{display:inline-block;background:#EAF4FC;color:#1B6298;padding:5px 8px;border-radius:5px;font-size:9px;font-weight:850;letter-spacing:.5px}.property h3{font-size:16px;color:var(--navy);margin:10px 0 7px}.location{font-size:12px;color:var(--muted)}.propmeta{display:flex;gap:14px;flex-wrap:wrap;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:10px 0;margin:12px 0;font-size:11px;color:#526577}.price{font-size:19px;font-weight:850;color:var(--navy)}.propactions{display:flex;gap:8px;margin-top:12px}.propactions .btn{flex:1;padding:10px;font-size:12px}
-.premium{background:var(--navy);color:#fff;border-radius:18px;padding:25px;display:flex;align-items:center;justify-content:space-between;gap:20px}.premium h2{margin:0 0 7px;font-size:22px}.premium p{margin:0;color:#D5E5F2;font-size:13px;line-height:1.6}.premium .btn{background:#fff;color:var(--navy);white-space:nowrap}
-.form-section{background:#F1F6FA}.form-card{max-width:760px;margin:auto;background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px;box-shadow:var(--shadow)}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.form-field.full{grid-column:1/-1}.form-field label{font-size:12px;font-weight:750;color:#43566A;display:block;margin-bottom:6px}.form-field textarea{min-height:90px;resize:vertical}.hint{font-size:11px;color:var(--muted);line-height:1.5;margin-top:10px}
-footer{background:#102F50;color:#D9E6F0;padding:30px 0 85px}.footer-grid{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}.footer-title{font-weight:850;color:#fff;font-size:17px}.footer-small{font-size:12px;line-height:1.8;color:#C3D3E1}.footer-links{display:flex;gap:16px;flex-wrap:wrap}.footer-links a{color:#D9E6F0;text-decoration:none;font-size:12px}
-.modal{display:none;position:fixed;inset:0;background:rgba(10,28,45,.55);z-index:50;padding:18px;align-items:center;justify-content:center}.modal.open{display:flex}.modalbox{width:min(430px,100%);background:#fff;border-radius:16px;padding:22px;box-shadow:0 20px 60px #071A2B40}.modalhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}.modalhead h2{font-size:20px;color:var(--navy);margin:0}.close{border:0;background:#EEF3F7;border-radius:8px;width:34px;height:34px;font-size:22px;color:#506274}.stack{display:grid;gap:12px}.stack label{font-size:12px;font-weight:750;color:#43566A}.authswitch{display:flex;gap:8px}.authswitch button{flex:1}.message{font-size:12px;color:var(--muted);min-height:18px}.hidden{display:none!important}.toast{display:none;position:fixed;bottom:82px;left:50%;transform:translateX(-50%);z-index:80;background:#142F49;color:#fff;padding:12px 17px;border-radius:10px;box-shadow:var(--shadow);font-size:12px;max-width:90%;text-align:center}.mobile-nav{display:none}
-@media(max-width:760px){.navlinks{display:none}.hero{padding:32px 0 25px}.hero-grid{grid-template-columns:1fr}.hero-art{min-height:155px}.searchbox{grid-template-columns:1fr 1fr}.searchbox .search-action{grid-column:1/-1}.categories{grid-template-columns:repeat(2,1fr)}.cards{grid-template-columns:1fr 1fr}.premium{align-items:flex-start;flex-direction:column}.premium .btn{width:100%}.mobile-nav{display:flex;position:fixed;bottom:0;left:0;right:0;z-index:30;background:#fff;border-top:1px solid var(--line);justify-content:space-around;padding:9px 4px calc(9px + env(safe-area-inset-bottom));box-shadow:0 -4px 18px rgba(20,54,84,.06)}.mobile-nav a{font-size:10px;color:#526577;text-decoration:none;text-align:center;font-weight:700}.mobile-nav span{display:block;font-size:18px;margin-bottom:2px}footer{padding-bottom:100px}}
-@media(max-width:480px){.wrap{width:calc(100% - 24px)}.topbar{height:64px}.brandname{font-size:15px}.hero h1{font-size:34px}.searchbox{grid-template-columns:1fr}.searchbox .search-action{grid-column:auto}.cards{grid-template-columns:1fr}.section-head{align-items:flex-start;flex-direction:column}.form-card{padding:16px}.form-grid{grid-template-columns:1fr}.form-field.full{grid-column:auto}.listing-tools{width:100%}.listing-tools select{flex:1}}
+:root{--navy:#123B66;--blue:#1f65a5;--gold:#e7b84b;--ink:#172536;--muted:#65758a;--bg:#f4f7fb;--line:#e2e8f0;--white:#fff;--green:#168653;--red:#c0392b;--shadow:0 12px 32px rgba(18,59,102,.09)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Arial,Helvetica,sans-serif;color:var(--ink);background:var(--bg);line-height:1.5}a{color:inherit;text-decoration:none}button,input,select,textarea{font:inherit}button{cursor:pointer}.wrap{width:min(1160px,92%);margin:auto}.topbar{background:#0c2b4c;color:#fff;font-size:13px;padding:7px 0}.topbar .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}.topbar a{color:#f3d58b}header{background:#fff;position:sticky;top:0;z-index:20;box-shadow:0 3px 16px rgba(0,0,0,.06)}.head{min-height:76px;display:flex;align-items:center;justify-content:space-between;gap:18px}.brand{display:flex;align-items:center;gap:11px;font-weight:800;color:var(--navy);font-size:20px;letter-spacing:.3px}.brand-mark{width:42px;height:42px;border-radius:12px;background:var(--navy);color:var(--gold);display:grid;place-items:center;font-weight:900;font-size:17px}.navlinks{display:flex;align-items:center;gap:22px;font-size:14px;font-weight:700}.navlinks a:hover{color:var(--blue)}.head-actions{display:flex;gap:9px;align-items:center}.btn{border:0;border-radius:9px;padding:11px 17px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;gap:7px;transition:.2s}.btn-primary{background:var(--navy);color:#fff}.btn-primary:hover{background:#1c568d}.btn-outline{background:#fff;color:var(--navy);border:1px solid #cbd8e6}.btn-gold{background:var(--gold);color:#172536}.btn:disabled{opacity:.55;cursor:not-allowed}.hero{background:linear-gradient(120deg,#0d2c4d,#174f81);color:#fff;padding:65px 0 78px;position:relative;overflow:hidden}.hero:after{content:"";position:absolute;width:430px;height:430px;border:1px solid rgba(255,255,255,.13);border-radius:50%;right:-120px;top:-190px;box-shadow:0 0 0 45px rgba(255,255,255,.025),0 0 0 95px rgba(255,255,255,.02)}.hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:35px;align-items:center;position:relative;z-index:1}.eyebrow{color:var(--gold);font-weight:800;text-transform:uppercase;letter-spacing:2px;font-size:12px}.hero h1{font-size:clamp(34px,5vw,54px);line-height:1.12;margin:12px 0}.hero p{color:#dbe8f5;max-width:590px}.hero-art{background:linear-gradient(145deg,#f4d88f,#dce9f4);border-radius:25px;min-height:255px;padding:26px;color:var(--navy);display:flex;flex-direction:column;justify-content:flex-end;box-shadow:0 20px 50px rgba(0,0,0,.18)}.hero-art strong{font-size:27px;max-width:280px;line-height:1.15}.hero-art span{margin-top:8px;font-size:13px}.search-wrap{margin-top:-35px;position:relative;z-index:3}.searchbox{background:#fff;border-radius:15px;box-shadow:var(--shadow);padding:17px;display:grid;grid-template-columns:1fr 1.6fr auto;gap:12px}.control{width:100%;padding:12px 13px;border:1px solid #d7e0ea;border-radius:8px;background:#fff;color:var(--ink);outline:none}.control:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(31,101,165,.1)}.section{padding:55px 0}.section-head{display:flex;justify-content:space-between;align-items:end;gap:16px;margin-bottom:22px}.section-head h2{margin:0;color:var(--navy);font-size:28px}.section-head p{margin:5px 0 0;color:var(--muted)}.categories{display:grid;grid-template-columns:repeat(4,1fr);gap:13px;margin:28px 0}.category{background:#fff;border:1px solid var(--line);border-radius:13px;padding:19px;text-align:left;font-weight:800;color:var(--navy);box-shadow:0 5px 18px rgba(18,59,102,.04)}.category span{display:block;font-size:25px;margin-bottom:8px}.category:hover,.category.active{border-color:var(--blue);background:#eef6ff}.listing-tools{display:flex;gap:9px;align-items:center}.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.property{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:0 5px 20px rgba(18,59,102,.05)}.propvisual{height:190px;background:#e8eff6;position:relative;display:grid;place-items:center;color:#6d8197;font-size:14px;overflow:hidden}.propvisual img{width:100%;height:100%;object-fit:cover}.propbadge{position:absolute;top:12px;left:12px;background:var(--navy);color:#fff;padding:5px 9px;border-radius:6px;font-size:11px;font-weight:800;text-transform:uppercase}.propbody{padding:16px}.propbody h3{margin:0 0 6px;color:var(--navy);font-size:18px}.location{color:var(--muted);font-size:13px}.price{font-size:21px;font-weight:900;color:var(--blue);margin:12px 0 7px}.details{display:flex;gap:12px;flex-wrap:wrap;color:#586a7e;font-size:12px;padding:10px 0;border-top:1px solid var(--line)}.propbody p{font-size:13px;color:#536579;min-height:39px}.prop-actions{display:flex;gap:8px}.prop-actions .btn{flex:1;padding:9px;font-size:13px}.empty{grid-column:1/-1;background:#fff;border:1px dashed #cbd7e4;border-radius:12px;padding:30px;text-align:center;color:var(--muted)}.panel{background:#fff;border:1px solid var(--line);border-radius:16px;padding:24px;box-shadow:var(--shadow)}.form-section{background:#edf3f9}.form-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}.field{display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:700;color:#344b63}.field.full{grid-column:1/-1}.field small{font-weight:400;color:var(--muted)}textarea.control{min-height:105px;resize:vertical}.file-note{font-weight:400;color:var(--muted);font-size:12px}.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}.plan{background:#fff;border:1px solid var(--line);border-radius:14px;padding:23px;text-align:center}.plan h3{color:var(--navy);margin:0}.plan .amount{font-size:32px;font-weight:900;color:var(--blue);margin:12px 0 2px}.plan p{color:var(--muted);font-size:13px;min-height:38px}.plan.featured{border:2px solid var(--gold);transform:translateY(-5px)}.note{font-size:12px;color:var(--muted);text-align:center;margin-top:16px}.footer{background:#0c2b4c;color:#dbe8f5;padding:35px 0 85px}.footer-grid{display:flex;justify-content:space-between;gap:22px;flex-wrap:wrap}.footer strong{color:#fff}.modal{display:none;position:fixed;inset:0;background:rgba(5,20,35,.68);z-index:50;align-items:center;justify-content:center;padding:16px}.modal.show{display:flex}.modalbox{background:#fff;width:min(440px,100%);border-radius:15px;padding:23px;max-height:90vh;overflow:auto}.modalhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:17px}.modalhead h2{margin:0;color:var(--navy)}.close{border:0;background:#eef2f6;border-radius:8px;width:34px;height:34px;font-size:21px}.stack{display:grid;gap:12px}.auth-switch{display:flex;gap:8px;margin-bottom:14px}.auth-switch button{flex:1}.toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,20px);background:#142c43;color:#fff;padding:12px 18px;border-radius:9px;z-index:80;opacity:0;pointer-events:none;transition:.25s;max-width:90%;text-align:center}.toast.show{opacity:1;transform:translate(-50%,0)}.mobile-nav{display:none}.hidden{display:none!important}.muted{color:var(--muted)}@media(max-width:850px){.navlinks{display:none}.hero-grid{grid-template-columns:1fr}.hero-art{min-height:180px}.cards{grid-template-columns:repeat(2,1fr)}.plans{grid-template-columns:1fr 1fr}.searchbox{grid-template-columns:1fr 1fr}.searchbox button{grid-column:1/-1}}@media(max-width:560px){.head{min-height:65px}.brand{font-size:16px}.brand-mark{width:36px;height:36px}.head-actions .btn{padding:9px 11px;font-size:12px}.hero{padding:45px 0 60px}.hero-art{display:none}.searchbox{grid-template-columns:1fr}.searchbox button{grid-column:auto}.categories{grid-template-columns:repeat(2,1fr)}.cards,.plans{grid-template-columns:1fr}.section{padding:40px 0}.section-head{align-items:start;flex-direction:column}.form-grid{grid-template-columns:1fr}.field.full{grid-column:auto}.panel{padding:17px}.mobile-nav{display:flex;position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--line);z-index:25;justify-content:space-around;padding:9px 4px calc(9px + env(safe-area-inset-bottom));font-size:11px;font-weight:700;color:var(--navy)}.mobile-nav a{display:grid;justify-items:center;gap:2px}.footer{padding-bottom:90px}}
 </style>
 </head>
-
 <body>
-<header>
-<div class="wrap topbar">
-<a class="brand" href="#home"><div class="brandmark">G</div><div><div class="brandname">GTMB PROPERTIES</div><div class="brandtag">Your Dream, Our Responsibility.</div></div></a>
-<nav class="navlinks"><a href="#home">Home</a><a href="#properties">Explore</a><a href="#post">Post Property</a><a href="#premium">Premium</a></nav>
-<button class="btn btn-primary" id="authBtn" onclick="openAuth()">Login / Sign up</button>
-</div>
-</header>
-
+<div class="topbar"><div class="wrap"><span>GTMB PROPERTIES · Hyderabad & Telangana</span><span>Find your place. Buy, rent and list with confidence.</span></div></div>
+<header><div class="wrap head">
+<a class="brand" href="#home"><span class="brand-mark">GT</span><span>GTMB PROPERTIES</span></a>
+<nav class="navlinks"><a href="#home">Home</a><a href="#properties">Properties</a><a href="#post">Post Property</a><a href="#premium">Subscriptions</a></nav>
+<div class="head-actions"><button class="btn btn-outline" id="accountBtn" onclick="openAuth()">Login / Sign up</button></div>
+</div></header>
 <main id="home">
-<div class="hero">
-<div class="wrap hero-grid">
-<div>
-<span class="eyebrow">● PROPERTY SEARCH MADE SIMPLE</span>
-<h1>Find a place<br>you'll love to call home.</h1>
-<p>Explore properties to buy or rent, discover land and plots, and connect with property owners through GTMB PROPERTIES.</p>
-<div class="hero-actions">
-<button class="btn btn-primary" onclick="document.getElementById('properties').scrollIntoView({behavior:'smooth'})">Explore Properties</button>
-<button class="btn btn-outline" onclick="document.getElementById('post').scrollIntoView({behavior:'smooth'})">List Your Property</button>
-</div>
-</div>
-<div class="hero-art"><div class="art-copy"><strong>Your next chapter starts here.</strong><span>Buy • Rent • Land & Plots</span></div></div>
-</div>
-</div>
-
-<div class="wrap search-wrap">
-<div class="searchbox">
-<div><label class="fieldlabel" for="searchType">I want to</label><select class="control" id="searchType"><option value="Buy">Buy property</option><option value="Rent">Rent property</option><option value="Land">Find land / plots</option></select></div>
-<div><label class="fieldlabel" for="searchArea">Location</label><input class="control" id="searchArea" placeholder="Enter area or locality (e.g. Hyderabad)"></div>
-<div class="search-action"><button class="btn btn-primary" style="width:100%" onclick="loadProperties()">Search properties</button></div>
-</div>
-</div>
-
-<section>
-<div class="wrap">
-<div class="section-head"><div><h2>Explore by category</h2><p>Choose the property type that matches your needs.</p></div></div>
+<section class="hero"><div class="wrap hero-grid">
+<div><div class="eyebrow">Your property journey starts here</div><h1>Find the place<br>you’ll love to call home.</h1><p>Discover properties for sale and rent across Hyderabad and Telangana. Connect with property owners and list your property with GTMB PROPERTIES.</p><a class="btn btn-gold" href="#properties">Explore properties</a></div>
+<div class="hero-art"><strong>Your Dream,<br>Our Responsibility.</strong><span>Buy · Rent · Sell · Land</span></div>
+</div></section>
+<div class="wrap search-wrap"><div class="searchbox">
+<select class="control" id="searchType"><option value="All">All properties</option><option value="Buy">Buy</option><option value="Rent">Rent</option><option value="Land">Land / Plots</option></select>
+<input class="control" id="searchArea" placeholder="Search by area, city or district">
+<button class="btn btn-primary" onclick="loadProperties()">Search properties</button>
+</div></div>
+<section class="section"><div class="wrap">
+<div class="section-head"><div><h2>Explore by category</h2><p>Choose what you are looking for.</p></div></div>
 <div class="categories">
-<button class="category active" onclick="chooseCategory('Buy',this)"><span class="cat-icon">⌂</span><strong>Buy Property</strong><small>Find a home to own</small></button>
-<button class="category" onclick="chooseCategory('Rent',this)"><span class="cat-icon">🔑</span><strong>Rent Property</strong><small>Find a place to stay</small></button>
-<button class="category" onclick="chooseCategory('Land',this)"><span class="cat-icon">▦</span><strong>Land / Plots</strong><small>Explore land opportunities</small></button>
-<button class="category" onclick="document.getElementById('post').scrollIntoView({behavior:'smooth'})"><span class="cat-icon">＋</span><strong>Sell Property</strong><small>List your property</small></button>
-</div>
-</div>
-</section>
-
-<section class="listing-section" id="properties">
-<div class="wrap">
-<div class="section-head">
-<div><h2 id="listingTitle">Buy Properties</h2><p>Browse approved property listings.</p></div>
-<div class="listing-tools"><select class="control" id="sortBy" onchange="loadProperties()"><option value="new">Recently added</option><option value="low">Price: Low to High</option><option value="high">Price: High to Low</option></select></div>
-</div>
+<button class="category active" onclick="chooseCategory('All',this)"><span>⌂</span>All properties</button>
+<button class="category" onclick="chooseCategory('Buy',this)"><span>🏠</span>Buy a property</button>
+<button class="category" onclick="chooseCategory('Rent',this)"><span>🔑</span>Rent a property</button>
+<button class="category" onclick="chooseCategory('Land',this)"><span>🌳</span>Plots & land</button>
+</div></div></section>
+<section class="section" id="properties" style="padding-top:5px"><div class="wrap">
+<div class="section-head"><div><h2 id="listingTitle">Latest properties</h2><p>Approved property listings.</p></div><div class="listing-tools"><select class="control" id="sortBy" onchange="loadProperties()"><option value="new">Recently added</option><option value="low">Price: Low to High</option><option value="high">Price: High to Low</option></select></div></div>
 <div class="cards" id="propertyCards"><div class="empty">Loading properties…</div></div>
-</div>
-</section>
-
-
-<section id="premium">
-  <div class="wrap">
-
-    <div class="section-head" style="text-align:center;justify-content:center">
-      <div>
-        <h2>GTMB PROPERTIES Membership</h2>
-        <p>Choose your subscription plan. Available for Buyers and Sellers.</p>
-      </div>
-    </div>
-
-    <div class="cards" style="grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px">
-
-      <div class="form-card" style="text-align:center">
-        <h3>3 Months Plan</h3>
-        <h2>₹333</h2>
-        <p>₹111 per month</p>
-        <p>Buyer & Seller Access</p>
-        <p>Customer Support</p>
-        <button class="btn btn-primary" onclick="showToast('Subscription payment will be available soon.')">Choose Plan</button>
-      </div>
-
-      <div class="form-card" style="text-align:center;border:2px solid #3985D6">
-        <h3>6 Months Plan</h3>
-        <h2>₹666</h2>
-        <p>₹111 per month</p>
-        <p>Buyer & Seller Access</p>
-        <p>Customer Support</p>
-        <button class="btn btn-primary" onclick="showToast('Subscription payment will be available soon.')">Choose Plan</button>
-      </div>
-
-      <div class="form-card" style="text-align:center">
-        <h3>12 Months Plan</h3>
-        <h2>₹999</h2>
-        <p>₹83.25 per month</p>
-        <p>Buyer & Seller Access</p>
-        <p>Customer Support</p>
-        <button class="btn btn-primary" onclick="showToast('Subscription payment will be available soon.')">Choose Plan</button>
-      </div>
-
-    </div>
-
-    <p style="text-align:center;margin-top:18px">
-      Same subscription pricing for Buyers and Sellers. Payment activation coming soon.
-    </p>
-
-  </div>
-</section>
- 
-
-<div class="cards" style="grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px">
-
-<div class="form-card" style="text-align:center">
-<h3>3 Months Plan</h3>
-<h2>₹333</h2>
-<p>₹111 per month</p>
-<p>Buyer & Seller Access</p>
-<p>Customer Support</p>
-<button class="btn btn-primary" onclick="showToast('Subscription payment will be available soon.')">Choose Plan</button>
-</div>
-
-<div class="form-card" style="text-align:center;border:2px solid #3985D6">
-<h3>6 Months Plan</h3>
-<h2>₹666</h2>
-<p>₹111 per month</p>
-<p>Buyer & Seller Access</p>
-<p>Customer Support</p>
-<button class="btn btn-primary" onclick="showToast('Subscription payment will be available soon.')">Choose Plan</button>
-</div>
-
-<div class="form-card" style="text-align:center">
-<h3>12 Months Plan</h3>
-<h2>₹999</h2>
-<p>₹83.25 per month</p>
-<p>Buyer & Seller Access</p>
-<p>Customer Support</p>
-<button class="btn btn-primary" onclick="showToast('Subscription payment will be available soon.')">Choose Plan</button>
-</div>
-
-</div>
-<p style="text-align:center;margin-top:18px">Same subscription pricing for Buyers and Sellers. Payment activation coming soon.</p>
-</div>
-</section>
- 
-
-<section class="form-section" id="post">
-<div class="wrap">
-<div class="section-head" style="justify-content:center;text-align:center"><div><h2>List your property</h2><p>Share your property details. Listings are submitted for review before appearing publicly.</p></div></div>
-<form class="form-card" id="propertyForm" onsubmit="submitProperty(event)">
+</div></section>
+<section class="section form-section" id="post"><div class="wrap">
+<div class="section-head"><div><h2>List your property</h2><p>Submit your property details. New listings are submitted for review.</p></div></div>
+<div class="panel"><form id="propertyForm" onsubmit="submitProperty(event)">
 <div class="form-grid">
-<div class="form-field"><label for="ownerName">Your full name</label><input class="control" id="ownerName" required placeholder="Full name"></div>
-<div class="form-field"><label for="ownerPhone">Phone number</label><input class="control" id="ownerPhone" required type="tel" placeholder="Contact number"></div>
-<div class="form-field"><label for="listingType">Property category</label><select class="control" id="listingType"><option value="Buy">For Sale</option><option value="Rent">For Rent</option><option value="Land">Land / Plots</option></select></div>
-<div class="form-field"><label for="title">Property title</label><input class="control" id="title" required placeholder="e.g. 2 BHK flat in Hyderabad"></div>
-<div class="form-field"><label for="location">Location</label><input class="control" id="location" required placeholder="Area, city"></div>
-<div class="form-field"><label for="price">Expected price (₹)</label><input class="control" id="price" type="number" min="1" required placeholder="Enter amount"></div>
-<div class="form-field"><label for="area">Area (sq. ft.)</label><input class="control" id="area" type="number" min="1" placeholder="Optional"></div>
-<div class="form-field"><label for="bedrooms">Bedrooms / BHK</label><select class="control" id="bedrooms"><option value="">Not applicable</option><option value="1">1 BHK</option><option value="2">2 BHK</option><option value="3">3 BHK</option><option value="4">4 BHK</option><option value="5">5+ BHK</option></select></div>
-<div class="form-field full"><label for="description">Description</label><textarea class="control" id="description" placeholder="Add important property details"></textarea></div>
-<div class="form-field full"><button class="btn btn-primary" id="submitPropertyBtn" type="submit" style="width:100%">Submit property for review</button><div class="hint">Please log in before submitting. Property photos, document verification and owner/admin review tools are not yet enabled in this first version.</div></div>
+<label class="field">Your name<input class="control" id="ownerName" required maxlength="80" placeholder="Full name"></label>
+<label class="field">Phone number<input class="control" id="ownerPhone" required inputmode="tel" maxlength="15" placeholder="10-digit mobile number"></label>
+<label class="field">Listing purpose<select class="control" id="listingType" required><option value="Buy">For Sale</option><option value="Rent">For Rent</option><option value="Land">Land / Plot</option></select></label>
+<label class="field">Property type<select class="control" id="propertyType" required><option value="Apartment">Apartment / Flat</option><option value="Independent House">Independent House</option><option value="Villa">Villa</option><option value="Plot">Plot</option><option value="Commercial">Commercial</option><option value="Agricultural Land">Agricultural Land</option><option value="Other">Other</option></select></label>
+<label class="field">Property title<input class="control" id="propertyTitle" required maxlength="120" placeholder="Example: 2 BHK flat for sale"></label>
+<label class="field">District<input class="control" id="district" required maxlength="80" placeholder="Example: Hyderabad"></label>
+<label class="field">Area / locality<input class="control" id="location" required maxlength="120" placeholder="Example: Boduppal"></label>
+<label class="field">Price (₹)<input class="control" id="price" type="number" min="1" step="1" required placeholder="Enter total price"></label>
+<label class="field">Area (sq. ft.)<input class="control" id="area" type="number" min="0" step="0.01" placeholder="Optional"></label>
+<label class="field">Bedrooms<input class="control" id="bedrooms" type="number" min="0" max="30" step="1" placeholder="Optional"></label>
+<label class="field full">Property description<textarea class="control" id="description" maxlength="3000" placeholder="Describe the property, facilities, road access and nearby landmarks"></textarea></label>
+<label class="field full">Property photos<input class="control" id="photos" type="file" accept="image/jpeg,image/png,image/webp" multiple><small class="file-note">Up to 5 photos. JPG, PNG or WEBP. Maximum 8 MB per photo.</small></label>
+<label class="field full">Property video (optional)<input class="control" id="video" type="file" accept="video/mp4,video/webm"><small class="file-note">MP4 or WEBM, maximum 25 MB. Upload only property-related media.</small></label>
 </div>
-</form>
-</div>
-</section>
+<p class="muted" style="font-size:12px">By submitting, you confirm that the property details and contact number are accurate. Do not upload Aadhaar, PAN, bank details or other private documents.</p>
+<button class="btn btn-primary" id="submitPropertyBtn" type="submit">Submit property for review</button>
+</form></div>
+</div></section>
+<section class="section" id="premium"><div class="wrap">
+<div class="section-head"><div><h2>Membership plans</h2><p>Subscription plans for buyers and sellers.</p></div></div>
+<div class="plans">
+<div class="plan"><h3>3 Months</h3><div class="amount">₹333</div><p>₹111 per month · 3-month access</p><button class="btn btn-outline" onclick="subscriptionInfo('3 Months','₹333')">Choose plan</button></div>
+<div class="plan featured"><h3>6 Months</h3><div class="amount">₹666</div><p>₹111 per month · 6-month access</p><button class="btn btn-primary" onclick="subscriptionInfo('6 Months','₹666')">Choose plan</button></div>
+<div class="plan"><h3>12 Months</h3><div class="amount">₹999</div><p>₹83.25 per month · 12-month access</p><button class="btn btn-outline" onclick="subscriptionInfo('12 Months','₹999')">Choose plan</button></div>
+</div><p class="note">Subscription payments and automatic activation are not connected yet. Please contact the GTMB PROPERTIES team before making any payment.</p>
+</div></section>
 </main>
-
-<footer>
-<div class="wrap footer-grid">
-<div><div class="footer-title">GTMB PROPERTIES</div><div class="footer-small">Your Dream, Our Responsibility.<br>Property discovery made simpler.</div></div>
-<div class="footer-links"><a href="#home">Home</a><a href="#properties">Explore</a><a href="#post">Post Property</a><a href="#premium">Premium</a></div>
-<div class="footer-small">Hyderabad, Telangana<br>© <span id="year"></span> GTMB PROPERTIES</div>
-</div>
-</footer>
-
-<nav class="mobile-nav">
-<a href="#home"><span>⌂</span>Home</a><a href="#properties"><span>⌕</span>Explore</a><a href="#post"><span>＋</span>Post</a><a href="#premium"><span>☆</span>Premium</a>
-</nav>
-
-<!-- Login / Signup Modal -->
-<div class="modal" id="authModal">
-<div class="modalbox">
-<div class="modalhead">
-<h2 id="authTitle">Customer Login</h2>
-<button class="close" onclick="closeAuth()">×</button>
-</div>
-
-<div class="stack">
-<label id="nameWrap" class="hidden">Full name
-<input class="control" id="authName" autocomplete="name" placeholder="Your full name">
-</label>
-
-<label id="phoneWrap" class="hidden">Phone Number
-<input class="control" id="authPhone" type="tel" autocomplete="tel" placeholder="Your phone number">
-</label>
-
-<label>Email address
-<input class="control" id="authEmail" type="email" autocomplete="email" placeholder="you@example.com">
-</label>
-
-<label>Password
-<input class="control" id="authPassword" type="password" autocomplete="current-password" placeholder="At least 6 characters">
-</label>
-
-<button class="btn btn-primary" id="authSubmit" onclick="submitAuth()">Login</button>
-<button class="btn btn-outline" onclick="resetPassword()">Forgot password?</button>
-
-<div class="authswitch">
-<button class="btn btn-outline" onclick="setAuthMode('login')">Login</button>
-<button class="btn btn-outline" onclick="setAuthMode('signup')">Create account</button>
-</div>
-
-<div class="message" id="authMessage"></div>
-</div>
-</div>
-</div>
-
-<div class="toast" id="toast"></div>
-
+<footer class="footer"><div class="wrap footer-grid"><div><strong>GTMB PROPERTIES</strong><br><span>Your Dream, Our Responsibility.</span><br><small>Property discovery across Hyderabad & Telangana.</small></div><div><strong>Quick links</strong><br><a href="#properties">Browse properties</a><br><a href="#post">List your property</a><br><a href="#premium">Membership plans</a></div><div><strong>Account</strong><br><a href="#" onclick="openAuth();return false">Login / Sign up</a><br><small>Property listings are subject to review.</small></div></div></footer>
+<nav class="mobile-nav"><a href="#home">⌂<span>Home</span></a><a href="#properties">⌕<span>Explore</span></a><a href="#post">＋<span>Post</span></a><a href="#premium">☆<span>Plans</span></a></nav>
+<div class="modal" id="authModal"><div class="modalbox">
+<div class="modalhead"><h2 id="authTitle">Customer Login</h2><button class="close" onclick="closeAuth()" aria-label="Close">×</button></div>
+<div class="auth-switch"><button class="btn btn-outline" id="loginModeBtn" onclick="setAuthMode('login')">Login</button><button class="btn btn-outline" id="signupModeBtn" onclick="setAuthMode('signup')">Create account</button></div>
+<form id="authForm" onsubmit="submitAuth(event)" class="stack">
+<label class="field hidden" id="nameWrap">Full name<input class="control" id="authName" autocomplete="name" maxlength="80" placeholder="Your full name"></label>
+<label class="field hidden" id="phoneWrap">Phone number<input class="control" id="authPhone" autocomplete="tel" inputmode="tel" maxlength="15" placeholder="Your mobile number"></label>
+<label class="field">Email address<input class="control" id="authEmail" type="email" autocomplete="email" required placeholder="you@example.com"></label>
+<label class="field">Password<input class="control" id="authPassword" type="password" autocomplete="current-password" minlength="6" required placeholder="At least 6 characters"></label>
+<button class="btn btn-primary" id="authSubmit" type="submit">Login</button>
+<button class="btn btn-outline" type="button" id="resetPasswordBtn" onclick="resetPassword()">Forgot password?</button>
+<p id="authMessage" class="muted" style="font-size:13px;margin:0" aria-live="polite"></p>
+</form></div></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script>
+'use strict';
 const SUPABASE_URL='https://alajpsuqiuelbrofkrtc.supabase.co';
 const SUPABASE_PUBLISHABLE_KEY='sb_publishable_5episgDvXe7tOwmZmT1Uew_s0xQ1H3W';
 const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);
-
-let currentUser=null,authMode='login',currentCategory='Buy';
-
-function showToast(msg){
- const t=document.getElementById('toast');
- t.textContent=msg;
- t.style.display='block';
- clearTimeout(window.toastTimer);
- window.toastTimer=setTimeout(()=>t.style.display='none',3500);
-}
-
-function chooseCategory(name,el){
- currentCategory=name;
- document.querySelectorAll('.category').forEach(x=>x.classList.remove('active'));
- if(el)el.classList.add('active');
- document.getElementById('searchType').value=name;
- loadProperties();
- document.getElementById('properties').scrollIntoView({behavior:'smooth'});
-}
-
-function openAuth(){
- document.getElementById('authModal').classList.add('open');
- setAuthMode('login');
-}
-
-function closeAuth(){
- document.getElementById('authModal').classList.remove('open');
-}
-
-function setAuthMode(mode){
- authMode=mode;
- document.getElementById('authTitle').textContent=mode==='signup'?'Create customer account':'Customer Login';
- document.getElementById('authSubmit').textContent=mode==='signup'?'Create account':'Login';
-
- document.getElementById('nameWrap').classList.toggle('hidden',mode!=='signup');
- document.getElementById('phoneWrap').classList.toggle('hidden',mode!=='signup');
-
- document.getElementById('authPassword').autocomplete=mode==='signup'?'new-password':'current-password';
- document.getElementById('authMessage').textContent='';
-}
-
-async function submitAuth(){
- const email=document.getElementById('authEmail').value.trim();
- const password=document.getElementById('authPassword').value;
- const name=document.getElementById('authName').value.trim();
- const phone=document.getElementById('authPhone').value.trim();
- const msg=document.getElementById('authMessage');
- const submitBtn=document.getElementById('authSubmit');
-
- if(!email||!password){
-  msg.textContent='Enter email and password.';
-  return;
- }
-
- if(password.length<6){
-  msg.textContent='Password must contain at least 6 characters.';
-  return;
- }
-
- if(authMode==='signup'&&!name){
-  msg.textContent='Please enter your full name.';
-  return;
- }
-
- if(authMode==='signup'&&!phone){
-  msg.textContent='Please enter your phone number.';
-  return;
- }
-
- msg.textContent='Plea
+let currentUser=null,authMode='login',currentCategory='All',toastTimer=null;
+const $=id=>document.getElementById(id);
+function showToast(message){const el=$('toast');el.textContent=message;el.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove('show'),3800)}
+function escapeHtml(value){return String(value??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]))}
+function formatPrice(value){const n=Number(value);if(!Number.isFinite(n))return 'Price on request';return '₹'+new Intl.NumberFormat('en-IN',{maximumFractionDigits:0}).format(n)}
+function openAuth(mode){$('authModal').classList.add('show');setAuthMode(mode||'login')}
+function closeAuth(){$('authModal').classList.remove('show')}
+function setAuthMode(mode){authMode=mode;$('authTitle').textContent=mode==='signup'?'Create your account':'Customer Login';$('authSubmit').textContent=mode==='signup'?'Create account':'Login';$('nameWrap').classList.toggle('hidden',mode!=='signup');$('phoneWrap').classList.toggle('hidden',mode!=='signup');$('resetPasswordBtn').classList.toggle('hidden',mode!=='login');$('authMessage').textContent='';$('loginModeBtn').classList.toggle('btn-primary',mode==='login');$('signupModeBtn').classList.toggle('btn-primary',mode==='signup')}
+async function saveProfile(name,phone){if(!currentUser)return;const data={id:currentUser.id};if(name&&name.trim())data.full_name=name.trim();if(phone&&phone.trim())data.phone=phone.trim();if(Object.keys(data).length===1)return;const {error}=await db.from('profiles').upsert(data);if(error)console.warn('Profile save:',error.message)}
+async function submitAuth(event){event.preventDefault();const email=$('authEmail').value.trim(),password=$('authPassword').value,name=$('authName').value.trim(),phone=$('authPhone').value.trim()
