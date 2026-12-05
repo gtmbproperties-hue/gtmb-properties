@@ -102,4 +102,6 @@ function openAuth(mode){$('authModal').classList.add('show');setAuthMode(mode||'
 function closeAuth(){$('authModal').classList.remove('show')}
 function setAuthMode(mode){authMode=mode;$('authTitle').textContent=mode==='signup'?'Create your account':'Customer Login';$('authSubmit').textContent=mode==='signup'?'Create account':'Login';$('nameWrap').classList.toggle('hidden',mode!=='signup');$('phoneWrap').classList.toggle('hidden',mode!=='signup');$('resetPasswordBtn').classList.toggle('hidden',mode!=='login');$('authMessage').textContent='';$('loginModeBtn').classList.toggle('btn-primary',mode==='login');$('signupModeBtn').classList.toggle('btn-primary',mode==='signup')}
 async function saveProfile(name,phone){if(!currentUser)return;const data={id:currentUser.id};if(name&&name.trim())data.full_name=name.trim();if(phone&&phone.trim())data.phone=phone.trim();if(Object.keys(data).length===1)return;const {error}=await db.from('profiles').upsert(data);if(error)console.warn('Profile save:',error.message)}
-async function submitAuth(event){event.preventDefault();const email=$('authEmail').value.trim(),password=$('authPassword').value,name=$('authName').value.trim(),phone=$('authPhone').value.trim()
+async function submitAuth(event){
+ event.preventDefault();
+ const email=$('authEmail').value.trim(),password=$('authPassword').value,name=$('authName').value.trim(),phone=$('authPhone').value.tr
