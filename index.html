@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -9,6 +8,7 @@
 <link rel="manifest" href="./manifest.json">
 <title>GTMB PROPERTIES | Find Your Place</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
 <style>
 :root{--navy:#123B66;--blue:#2476B9;--sky:#EAF4FC;--pale:#F5F9FD;--ink:#182536;--muted:#667789;--line:#E1E9F0;--green:#16845B;--white:#fff;--shadow:0 8px 28px rgba(20,54,84,.09)}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#F6F8FB;color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Arial,sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer}.wrap{width:min(1120px,calc(100% - 32px));margin:auto}
@@ -25,35 +25,74 @@ footer{background:#102F50;color:#D9E6F0;padding:30px 0 85px}.footer-grid{display
 @media(max-width:480px){.wrap{width:calc(100% - 24px)}.topbar{height:64px}.brandname{font-size:15px}.hero h1{font-size:34px}.searchbox{grid-template-columns:1fr}.searchbox .search-action{grid-column:auto}.cards{grid-template-columns:1fr}.section-head{align-items:flex-start;flex-direction:column}.form-card{padding:16px}.form-grid{grid-template-columns:1fr}.form-field.full{grid-column:auto}.listing-tools{width:100%}.listing-tools select{flex:1}}
 </style>
 </head>
+
 <body>
-<header><div class="wrap topbar">
+<header>
+<div class="wrap topbar">
 <a class="brand" href="#home"><div class="brandmark">G</div><div><div class="brandname">GTMB PROPERTIES</div><div class="brandtag">Your Dream, Our Responsibility.</div></div></a>
 <nav class="navlinks"><a href="#home">Home</a><a href="#properties">Explore</a><a href="#post">Post Property</a><a href="#premium">Premium</a></nav>
 <button class="btn btn-primary" id="authBtn" onclick="openAuth()">Login / Sign up</button>
-</div></header>
+</div>
+</header>
+
 <main id="home">
-<div class="hero"><div class="wrap hero-grid">
-<div><span class="eyebrow">● PROPERTY SEARCH MADE SIMPLE</span><h1>Find a place<br>you'll love to call home.</h1><p>Explore properties to buy or rent, discover land and plots, and connect with property owners through GTMB PROPERTIES.</p><div class="hero-actions"><button class="btn btn-primary" onclick="document.getElementById('properties').scrollIntoView({behavior:'smooth'})">Explore Properties</button><button class="btn btn-outline" onclick="document.getElementById('post').scrollIntoView({behavior:'smooth'})">List Your Property</button></div></div>
+<div class="hero">
+<div class="wrap hero-grid">
+<div>
+<span class="eyebrow">● PROPERTY SEARCH MADE SIMPLE</span>
+<h1>Find a place<br>you'll love to call home.</h1>
+<p>Explore properties to buy or rent, discover land and plots, and connect with property owners through GTMB PROPERTIES.</p>
+<div class="hero-actions">
+<button class="btn btn-primary" onclick="document.getElementById('properties').scrollIntoView({behavior:'smooth'})">Explore Properties</button>
+<button class="btn btn-outline" onclick="document.getElementById('post').scrollIntoView({behavior:'smooth'})">List Your Property</button>
+</div>
+</div>
 <div class="hero-art"><div class="art-copy"><strong>Your next chapter starts here.</strong><span>Buy • Rent • Land & Plots</span></div></div>
-</div></div>
-<div class="wrap search-wrap"><div class="searchbox">
+</div>
+</div>
+
+<div class="wrap search-wrap">
+<div class="searchbox">
 <div><label class="fieldlabel" for="searchType">I want to</label><select class="control" id="searchType"><option value="Buy">Buy property</option><option value="Rent">Rent property</option><option value="Land">Find land / plots</option></select></div>
 <div><label class="fieldlabel" for="searchArea">Location</label><input class="control" id="searchArea" placeholder="Enter area or locality (e.g. Hyderabad)"></div>
 <div class="search-action"><button class="btn btn-primary" style="width:100%" onclick="loadProperties()">Search properties</button></div>
-</div></div>
-<section><div class="wrap"><div class="section-head"><div><h2>Explore by category</h2><p>Choose the property type that matches your needs.</p></div></div>
+</div>
+</div>
+
+<section>
+<div class="wrap">
+<div class="section-head"><div><h2>Explore by category</h2><p>Choose the property type that matches your needs.</p></div></div>
 <div class="categories">
 <button class="category active" onclick="chooseCategory('Buy',this)"><span class="cat-icon">⌂</span><strong>Buy Property</strong><small>Find a home to own</small></button>
 <button class="category" onclick="chooseCategory('Rent',this)"><span class="cat-icon">🔑</span><strong>Rent Property</strong><small>Find a place to stay</small></button>
 <button class="category" onclick="chooseCategory('Land',this)"><span class="cat-icon">▦</span><strong>Land / Plots</strong><small>Explore land opportunities</small></button>
 <button class="category" onclick="document.getElementById('post').scrollIntoView({behavior:'smooth'})"><span class="cat-icon">＋</span><strong>Sell Property</strong><small>List your property</small></button>
-</div></div></section>
-<section class="listing-section" id="properties"><div class="wrap">
-<div class="section-head"><div><h2 id="listingTitle">Buy Properties</h2><p>Browse approved property listings.</p></div><div class="listing-tools"><select class="control" id="sortBy" onchange="loadProperties()"><option value="new">Recently added</option><option value="low">Price: Low to High</option><option value="high">Price: High to Low</option></select></div></div>
+</div>
+</div>
+</section>
+
+<section class="listing-section" id="properties">
+<div class="wrap">
+<div class="section-head">
+<div><h2 id="listingTitle">Buy Properties</h2><p>Browse approved property listings.</p></div>
+<div class="listing-tools"><select class="control" id="sortBy" onchange="loadProperties()"><option value="new">Recently added</option><option value="low">Price: Low to High</option><option value="high">Price: High to Low</option></select></div>
+</div>
 <div class="cards" id="propertyCards"><div class="empty">Loading properties…</div></div>
-</div></section>
-<section id="premium"><div class="wrap"><div class="premium"><div><h2>GTMB Premium</h2><p>Get priority visibility for your property listing and a more focused experience. Subscription benefits and pricing will be displayed here once activated.</p></div><button class="btn" onclick="showToast('Premium subscription will be available soon.')">Explore Premium</button></div></div></section>
-<section class="form-section" id="post"><div class="wrap"><div class="section-head" style="justify-content:center;text-align:center"><div><h2>List your property</h2><p>Share your property details. Listings are submitted for review before appearing publicly.</p></div></div>
+</div>
+</section>
+
+<section id="premium">
+<div class="wrap">
+<div class="premium">
+<div><h2>GTMB Premium</h2><p>Get priority visibility for your property listing and a more focused experience. Subscription benefits and pricing will be displayed here once activated.</p></div>
+<button class="btn" onclick="showToast('Premium subscription will be available soon.')">Explore Premium</button>
+</div>
+</div>
+</section>
+
+<section class="form-section" id="post">
+<div class="wrap">
+<div class="section-head" style="justify-content:center;text-align:center"><div><h2>List your property</h2><p>Share your property details. Listings are submitted for review before appearing publicly.</p></div></div>
 <form class="form-card" id="propertyForm" onsubmit="submitProperty(event)">
 <div class="form-grid">
 <div class="form-field"><label for="ownerName">Your full name</label><input class="control" id="ownerName" required placeholder="Full name"></div>
@@ -66,38 +105,135 @@ footer{background:#102F50;color:#D9E6F0;padding:30px 0 85px}.footer-grid{display
 <div class="form-field"><label for="bedrooms">Bedrooms / BHK</label><select class="control" id="bedrooms"><option value="">Not applicable</option><option value="1">1 BHK</option><option value="2">2 BHK</option><option value="3">3 BHK</option><option value="4">4 BHK</option><option value="5">5+ BHK</option></select></div>
 <div class="form-field full"><label for="description">Description</label><textarea class="control" id="description" placeholder="Add important property details"></textarea></div>
 <div class="form-field full"><button class="btn btn-primary" id="submitPropertyBtn" type="submit" style="width:100%">Submit property for review</button><div class="hint">Please log in before submitting. Property photos, document verification and owner/admin review tools are not yet enabled in this first version.</div></div>
-</div></form></div></section>
+</div>
+</form>
+</div>
+</section>
 </main>
-<footer><div class="wrap footer-grid"><div><div class="footer-title">GTMB PROPERTIES</div><div class="footer-small">Your Dream, Our Responsibility.<br>Property discovery made simpler.</div></div><div class="footer-links"><a href="#home">Home</a><a href="#properties">Explore</a><a href="#post">Post Property</a><a href="#premium">Premium</a></div><div class="footer-small">Hyderabad, Telangana<br>© <span id="year"></span> GTMB PROPERTIES</div></div></footer>
-<nav class="mobile-nav"><a href="#home"><span>⌂</span>Home</a><a href="#properties"><span>⌕</span>Explore</a><a href="#post"><span>＋</span>Post</a><a href="#premium"><span>☆</span>Premium</a></nav>
-<div class="modal" id="authModal"><div class="modalbox"><div class="modalhead"><h2 id="authTitle">Customer Login</h2><button class="close" onclick="closeAuth()">×</button></div>
-<div class="stack"><label id="nameWrap" class="hidden">Full name<input class="control" id="authName" placeholder="Your full name"></label><label>Email address<input class="control" id="authEmail" type="email" autocomplete="email" placeholder="you@example.com"></label><label>Password<input class="control" id="authPassword" type="password" autocomplete="current-password" placeholder="At least 6 characters"></label><button class="btn btn-primary" id="authSubmit" onclick="submitAuth()">Login</button><button class="btn btn-outline" onclick="resetPassword()">Forgot password?</button><div class="authswitch"><button class="btn btn-outline" onclick="setAuthMode('login')">Login</button><button class="btn btn-outline" onclick="setAuthMode('signup')">Create account</button></div><div class="message" id="authMessage"></div></div></div></div>
+
+<footer>
+<div class="wrap footer-grid">
+<div><div class="footer-title">GTMB PROPERTIES</div><div class="footer-small">Your Dream, Our Responsibility.<br>Property discovery made simpler.</div></div>
+<div class="footer-links"><a href="#home">Home</a><a href="#properties">Explore</a><a href="#post">Post Property</a><a href="#premium">Premium</a></div>
+<div class="footer-small">Hyderabad, Telangana<br>© <span id="year"></span> GTMB PROPERTIES</div>
+</div>
+</footer>
+
+<nav class="mobile-nav">
+<a href="#home"><span>⌂</span>Home</a><a href="#properties"><span>⌕</span>Explore</a><a href="#post"><span>＋</span>Post</a><a href="#premium"><span>☆</span>Premium</a>
+</nav>
+
+<!-- Login / Signup Modal -->
+<div class="modal" id="authModal">
+<div class="modalbox">
+<div class="modalhead">
+<h2 id="authTitle">Customer Login</h2>
+<button class="close" onclick="closeAuth()">×</button>
+</div>
+
+<div class="stack">
+<label id="nameWrap" class="hidden">Full name
+<input class="control" id="authName" autocomplete="name" placeholder="Your full name">
+</label>
+
+<label id="phoneWrap" class="hidden">Phone Number
+<input class="control" id="authPhone" type="tel" autocomplete="tel" placeholder="Your phone number">
+</label>
+
+<label>Email address
+<input class="control" id="authEmail" type="email" autocomplete="email" placeholder="you@example.com">
+</label>
+
+<label>Password
+<input class="control" id="authPassword" type="password" autocomplete="current-password" placeholder="At least 6 characters">
+</label>
+
+<button class="btn btn-primary" id="authSubmit" onclick="submitAuth()">Login</button>
+<button class="btn btn-outline" onclick="resetPassword()">Forgot password?</button>
+
+<div class="authswitch">
+<button class="btn btn-outline" onclick="setAuthMode('login')">Login</button>
+<button class="btn btn-outline" onclick="setAuthMode('signup')">Create account</button>
+</div>
+
+<div class="message" id="authMessage"></div>
+</div>
+</div>
+</div>
+
 <div class="toast" id="toast"></div>
+
 <script>
 const SUPABASE_URL='https://alajpsuqiuelbrofkrtc.supabase.co';
 const SUPABASE_PUBLISHABLE_KEY='sb_publishable_5episgDvXe7tOwmZmT1Uew_s0xQ1H3W';
 const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);
+
 let currentUser=null,authMode='login',currentCategory='Buy';
-function showToast(msg){const t=document.getElementById('toast');t.textContent=msg;t.style.display='block';clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>t.style.display='none',3500)}
-function chooseCategory(name,el){currentCategory=name;document.querySelectorAll('.category').forEach(x=>x.classList.remove('active'));if(el)el.classList.add('active');document.getElementById('searchType').value=name;loadProperties();document.getElementById('properties').scrollIntoView({behavior:'smooth'})}
-function openAuth(){document.getElementById('authModal').classList.add('open');setAuthMode('login')}
-function closeAuth(){document.getElementById('authModal').classList.remove('open')}
-function setAuthMode(mode){authMode=mode;document.getElementById('authTitle').textContent=mode==='signup'?'Create customer account':'Customer Login';document.getElementById('authSubmit').textContent=mode==='signup'?'Create account':'Login';document.getElementById('nameWrap').classList.toggle('hidden',mode!=='signup');document.getElementById('authMessage').textContent=''}
-async function submitAuth(){const email=document.getElementById('authEmail').value.trim(),password=document.getElementById('authPassword').value,name=document.getElementById('authName').value.trim(),msg=document.getElementById('authMessage');if(!email||!password){msg.textContent='Enter email and password.';return}if(password.length<6){msg.textContent='Password must contain at least 6 characters.';return}msg.textContent='Please wait…';let result;if(authMode==='signup'){result=await db.auth.signUp({email,password,options:{data:{full_name:name}}});if(!result.error){msg.textContent='Account created. Check your email to confirm, then log in.';return}}else{result=await db.auth.signInWithPassword({email,password})}if(result.error){msg.textContent=result.error.message;return}currentUser=result.data.user;await saveProfile(name||currentUser.user_metadata?.full_name||'','');updateAuthButton();closeAuth();showToast('Login successful. Welcome to GTMB PROPERTIES.')}
-async function resetPassword(){const email=document.getElementById('authEmail').value.trim(),msg=document.getElementById('authMessage');if(!email){msg.textContent='Enter your email first.';return}const {error}=await db.auth.resetPasswordForEmail(email);msg.textContent=error?error.message:'Password reset email sent. Check your inbox.'}
-async function saveProfile(name,phone){if(!currentUser)return;const {error}=await db.from('profiles').upsert({id:currentUser.id,full_name:name||null,phone:phone||null});if(error)console.warn('Profile save:',error.message)}
-function updateAuthButton(){const b=document.getElementById('authBtn');b.textContent=currentUser?'Account':'Login / Sign up';b.title=currentUser?.email||''}
-function escapeHtml(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-async function loadProperties(){const type=document.getElementById('searchType').value,area=document.getElementById('searchArea').value.trim(),sort=document.getElementById('sortBy').value;document.getElementById('listingTitle').textContent=(type==='Buy'?'Properties for Sale':type==='Rent'?'Properties for Rent':'Land / Plots')+(area?' in '+area:'');const box=document.getElementById('propertyCards');box.innerHTML='<div class="empty">Loading approved listings…</div>';let query=db.from('properties').select('*').eq('status','approved').eq('property_type',type);query=query.order('created_at',{ascending:false});if(area)query=query.ilike('location','%'+area+'%');const {data,error}=await query;if(error){box.innerHTML='<div class="empty">Could not load listings. Please check database connection and table permissions.</div>';console.error(error);return}if(!data||!data.length){box.innerHTML='<div class="empty">No approved listings found yet. Owners can submit properties for review.</div>';return}let rows=[...data];if(sort==='low')rows.sort((a,b)=>Number(a.price)-Number(b.price));if(sort==='high')rows.sort((a,b)=>Number(b.price)-Number(a.price));box.innerHTML=rows.map(p=>`<article class="property"><div class="propvisual">⌂</div><div class="propbody"><span class="pill">${p.property_type==='Buy'?'FOR SALE':p.property_type==='Rent'?'FOR RENT':'LAND / PLOTS'}</span><h3>${escapeHtml(p.title)}</h3><div class="location">⌖ ${escapeHtml(p.location)}</div><div class="propmeta"><span>${p.bedrooms?escapeHtml(String(p.bedrooms))+' BHK':'Property'}</span><span>${p.area_sqft?escapeHtml(String(p.area_sqft))+' sq.ft.':''}</span></div><div class="price">₹${Number(p.price||0).toLocaleString('en-IN')}</div><div class="propactions"><button class="btn btn-primary" onclick="sendEnquiry('${String(p.id).replace(/'/g,'')}')">Enquire</button></div></div></article>`).join('')}
-async function sendEnquiry(propertyId){if(!currentUser){openAuth();showToast('Please log in before sending an enquiry.');return}const message=prompt('Write a short message to the property owner:');if(message===null)return;const {error}=await db.from('enquiries').insert({property_id:propertyId,buyer_id:currentUser.id,message});if(error){showToast('Could not send enquiry: '+error.message);return}showToast('Enquiry submitted successfully.')}
-async function submitProperty(e){e.preventDefault();if(!currentUser){openAuth();showToast('Please create an account or log in first.');return}const name=document.getElementById('ownerName').value.trim(),phone=document.getElementById('ownerPhone').value.trim(),type=document.getElementById('listingType').value;const payload={owner_id:currentUser.id,title:document.getElementById('title').value.trim(),property_type:type,location:document.getElementById('location').value.trim(),price:Number(document.getElementById('price').value),area_sqft:Number(document.getElementById('area').value)||null,bedrooms:Number(document.getElementById('bedrooms').value)||null,description:document.getElementById('description').value.trim()||null,status:'pending'};const btn=document.getElementById('submitPropertyBtn');btn.disabled=true;btn.textContent='Submitting…';await saveProfile(name,phone);const {error}=await db.from('properties').insert(payload);btn.disabled=false;btn.textContent='Submit property for review';if(error){showToast('Submission failed: '+error.message);console.error(error);return}e.target.reset();showToast('Property submitted. It is pending admin approval.')}
-db.auth.getSession().then(({data})=>{currentUser=data.session?.user||null;updateAuthButton()}).catch(console.error);
-db.auth.onAuthStateChange((_event,session)=>{currentUser=session?.user||null;updateAuthButton()});
-document.getElementById('year').textContent=new Date().getFullYear();
-loadProperties();
-</script>
-<script>
-if('serviceWorker' in navigator){window.addEventListener('load',()=>{navigator.serviceWorker.register('./service-worker.js').then(()=>console.log('GTMB App Ready')).catch(error=>console.error('Service Worker Error:',error));});}
-</script>
-</body>
-</html>
+
+function showToast(msg){
+ const t=document.getElementById('toast');
+ t.textContent=msg;
+ t.style.display='block';
+ clearTimeout(window.toastTimer);
+ window.toastTimer=setTimeout(()=>t.style.display='none',3500);
+}
+
+function chooseCategory(name,el){
+ currentCategory=name;
+ document.querySelectorAll('.category').forEach(x=>x.classList.remove('active'));
+ if(el)el.classList.add('active');
+ document.getElementById('searchType').value=name;
+ loadProperties();
+ document.getElementById('properties').scrollIntoView({behavior:'smooth'});
+}
+
+function openAuth(){
+ document.getElementById('authModal').classList.add('open');
+ setAuthMode('login');
+}
+
+function closeAuth(){
+ document.getElementById('authModal').classList.remove('open');
+}
+
+function setAuthMode(mode){
+ authMode=mode;
+ document.getElementById('authTitle').textContent=mode==='signup'?'Create customer account':'Customer Login';
+ document.getElementById('authSubmit').textContent=mode==='signup'?'Create account':'Login';
+
+ document.getElementById('nameWrap').classList.toggle('hidden',mode!=='signup');
+ document.getElementById('phoneWrap').classList.toggle('hidden',mode!=='signup');
+
+ document.getElementById('authPassword').autocomplete=mode==='signup'?'new-password':'current-password';
+ document.getElementById('authMessage').textContent='';
+}
+
+async function submitAuth(){
+ const email=document.getElementById('authEmail').value.trim();
+ const password=document.getElementById('authPassword').value;
+ const name=document.getElementById('authName').value.trim();
+ const phone=document.getElementById('authPhone').value.trim();
+ const msg=document.getElementById('authMessage');
+ const submitBtn=document.getElementById('authSubmit');
+
+ if(!email||!password){
+  msg.textContent='Enter email and password.';
+  return;
+ }
+
+ if(password.length<6){
+  msg.textContent='Password must contain at least 6 characters.';
+  return;
+ }
+
+ if(authMode==='signup'&&!name){
+  msg.textContent='Please enter your full name.';
+  return;
+ }
+
+ if(authMode==='signup'&&!phone){
+  msg.textContent='Please enter your phone number.';
+  return;
+ }
+
+ msg.textContent='Plea
